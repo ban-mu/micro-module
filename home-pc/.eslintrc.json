@@ -1,0 +1,32 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "parser": "vue-eslint-parser",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "event",
+        "message": "使用事件回调参数，不要依赖全局 event"
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "AssignmentExpression[left.object.name='window']",
+        "message": "禁止直接给 window 赋值，跨应用契约统一收口到 bridge 模块"
+      },
+      {
+        "selector": "AssignmentExpression[left.object.name='globalThis']",
+        "message": "禁止直接给 globalThis 赋值，跨应用契约统一收口到 bridge 模块"
+      }
+    ]
+  }
+}
