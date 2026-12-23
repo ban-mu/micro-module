@@ -2,14 +2,15 @@
   "name": "micro-frontend-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "webpack5 联邦模块微前端示例：home-pc 宿主 + 独立打包的 react-pc / vue-pc 子应用",
+  "description": "webpack5 联邦模块微前端示例：home-pc 宿主 + 独立打包的 react-pc / vue-pc / vue-vite 子应用",
   "scripts": {
-    "install:all": "npm --prefix react-pc install && npm --prefix vue-pc install && npm --prefix home-pc install",
-    "dev": "concurrently -k -n react,vue,home -c blue,green,magenta \"npm:dev:react\" \"npm:dev:vue\" \"npm:dev:home\"",
+    "install:all": "npm --prefix react-pc install && npm --prefix vue-pc install && npm --prefix vue-vite install && npm --prefix home-pc install",
+    "dev": "concurrently -k -n react,vue,vuevite,home -c blue,green,cyan,magenta \"npm:dev:react\" \"npm:dev:vue\" \"npm:dev:vuevite\" \"npm:dev:home\"",
     "dev:react": "npm --prefix react-pc run dev",
     "dev:vue": "npm --prefix vue-pc run dev",
+    "dev:vuevite": "npm --prefix vue-vite run dev:remote",
     "dev:home": "npm --prefix home-pc run dev",
-    "build": "npm --prefix react-pc run build && npm --prefix vue-pc run build && npm --prefix home-pc run build"
+    "build": "npm --prefix react-pc run build && npm --prefix vue-pc run build && npm --prefix vue-vite run build && npm --prefix home-pc run build"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

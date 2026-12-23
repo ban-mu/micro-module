@@ -12,6 +12,7 @@
         <RouterLink to="/">首页</RouterLink>
         <RouterLink to="/react">React 子应用</RouterLink>
         <RouterLink to="/vue">Vue 子应用</RouterLink>
+        <RouterLink to="/vue-vite">Vue Vite 子应用</RouterLink>
       </nav>
     </header>
 

@@ -1,0 +1,35 @@
+// 全局 Less 变量与 mixin。
+// vite.config.js 里通过 additionalData 注入，所有 .vue / .less 文件都能直接用，无需每个文件 @import。
+@brand: #2f9e6b;
+@brand-strong: #237a52;
+@brand-soft: #eafaf3;
+@text: #1f2329;
+@text-sub: #5c6370;
+@muted: #8a919f;
+@border: #e5e8ef;
+@bg: #f5f7fa;
+@radius: 10px;
+@shadow: 0 6px 18px rgba(31, 35, 41, 0.06);
+
+.surface() {
+  background: #fff;
+  border: 1px solid @border;
+  border-radius: @radius;
+}
+
+.page-card() {
+  .surface();
+  padding: 20px 22px;
+}
+
+.flex-between() {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.text-muted() {
+  color: @muted;
+  font-size: 12px;
+}

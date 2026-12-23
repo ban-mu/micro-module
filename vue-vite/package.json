@@ -1,0 +1,32 @@
+{
+  "name": "vue-vite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vue 3 + Vite + Less + axios 子应用，演示路由级分包、手动 vendor 分组、gzip/brotli 压缩与联邦模块接入",
+  "scripts": {
+    "dev": "vite --port 3003",
+    "dev:remote": "vite build && concurrently -k -n watch,preview -c cyan,green \"vite build --watch\" \"vite preview --port 3003\"",
+    "build": "vite build",
+    "preview": "vite preview --port 3003"
+  },
+  "dependencies": {
+    "@kangc/v-md-editor": "^2.3.18",
+    "ant-design-vue": "^4.2.6",
+    "axios": "^1.7.9",
+    "echarts": "^5.6.0",
+    "lodash-es": "^4.17.21",
+    "lottie-web": "^5.12.2",
+    "pdfjs-dist": "^4.10.38",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-federation": "^1.3.6",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.1.2",
+    "less": "^4.2.1",
+    "unplugin-vue-components": "^0.27.5",
+    "vite": "^5.4.11",
+    "vite-plugin-compression": "^0.5.1"
+  }
+}

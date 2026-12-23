@@ -39,6 +39,8 @@ module.exports = (env, argv) => {
         remotes: {
           reactPc: REACT_PC_REMOTE,
           vuePc: VUE_PC_REMOTE
+          // vue-vite 是 Vite 构建，remoteEntry 为原生 ESM，webpack 的远程容器加载不了，
+          // 因此不在 remotes 里注册，改由 src/remotes/index.js 用原生 import() 拉取
         },
         // 不共享依赖：宿主提供 Vue，子应用自带 React，互不干扰
         shared: {}
